@@ -79,3 +79,9 @@ exclude_private = true
 
 # Don't check links that are already cached (speeds up repeat checks)
 cache = true
+
+# Wikipedia rate-limits bursts of requests with 429 Too Many Requests.
+# Check its links one at a time, spaced out.
+[hosts."en.wikipedia.org"]
+concurrency = 1
+request_interval = "1s"
