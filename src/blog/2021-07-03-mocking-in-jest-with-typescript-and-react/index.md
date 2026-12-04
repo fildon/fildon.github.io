@@ -167,7 +167,7 @@ describe("User component", () => {
 });
 ```
 
-This might look a little funky at first. It looks like we are assigning the "real" `getUserDetails` to some fake `mockGetUserDetails`... but we also cast it with an `as` using [jest.MockedFunction](https://jestjs.io/docs/mock-function-api#jestmockedfunction)... is that correct? Yes! And it gets at an important little quirk of the way Jest and TypeScript interact.
+This might look a little funky at first. It looks like we are assigning the "real" `getUserDetails` to some fake `mockGetUserDetails`... but we also cast it with an `as` using `jest.MockedFunction`... is that correct? Yes! And it gets at an important little quirk of the way Jest and TypeScript interact.
 
 Jest modifies mocked modules _at runtime_, it does so in a way that leaves the mocked module compatible with its original type but wraps everything to provide mock utility methods such as `mockImplementation`. But TypeScript doesn't "see" that this has happened, so we have to help it out. If we didn't do this `as` assignment then TypeScript would forbid us from calling `mockImplementation` on `getUserDetails`, because for all TypeScript knows `getUserDetails` doesn't have a `mockImplementation` method. But we know that Jest added that while mocking the module. So this line is necessary just to get TypeScript to understand that Jest has modified the module in some way.
 
