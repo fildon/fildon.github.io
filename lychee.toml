@@ -1,7 +1,7 @@
 # Lychee link checker configuration
 # https://github.com/lycheeverse/lychee
 
-base = "https://rupertmckay.com" 
+base_url = "https://rupertmckay.com" 
 
 # Verbose program output
 # Accepts log level: "error", "warn", "info", "debug", "trace"
@@ -24,7 +24,7 @@ max_retries = 3
 retry_wait_time = 5
 
 # Check that fragment identifiers (hash links) exist on the target page
-include_fragments = true
+include_fragments = "anchor-only"
 
 # Exclude patterns (regex)
 exclude = [
