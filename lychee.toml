@@ -1,7 +1,19 @@
 # Lychee link checker configuration
 # https://github.com/lycheeverse/lychee
 
-base_url = "https://rupertmckay.com" 
+# Resolve root-relative links (/blog/...) against the built site
+root_dir = "_site"
+
+# Top-level links like ./boids point to separate GitHub Pages projects served
+# under rupertmckay.com, not part of this build. Check them on the live site.
+#
+# TypeScript playground and Babel REPL links carry code after the #, not a page
+# anchor. Drop it so the page is still checked but the fragment check is skipped.
+remap = [
+  "file://.*/_site/([^/.]+)$ https://rupertmckay.com/$1",
+  '^(https://www\.typescriptlang\.org/play[^#]*)#.*$ $1',
+  '^(https://babeljs\.io/repl/)#.*$ $1',
+]
 
 # Verbose program output
 # Accepts log level: "error", "warn", "info", "debug", "trace"
