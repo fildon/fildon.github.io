@@ -26,7 +26,7 @@ const list = [
 		intro: `Chess, but black always shows you its next move before you make yours.
 			That is a big advantage, so the real challenge is how few pieces you can
 			start with and still win.`,
-		alt: "a chessboard with a red arrow showing black's next move",
+		alt: "a chess game in progress, with a red arrow showing black's next move",
 	},
 	{
 		name: "Shiny Measure",
@@ -314,7 +314,7 @@ const list = [
 		year: 2021,
 		group: TOOLS,
 		description: "Find north using the sun, without GPS.",
-		alt: "a compass with a red arrow pointing up",
+		alt: "a compass with a green line towards the sun and a red arrow pointing north",
 	},
 	{
 		name: "GoT Tables",
