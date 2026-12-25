@@ -8,6 +8,8 @@ const markdownItAnchor = require("markdown-it-anchor");
 
 module.exports = function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("static");
+	// Browsers look here for the icon of any project that doesn't set its own
+	eleventyConfig.addPassthroughCopy({ "static/favicon.ico": "favicon.ico" });
 	eleventyConfig.addPassthroughCopy(
 		"src/{blog,landingpage}/**/*.{gif,png,jpg,jpeg,svg}",
 		{

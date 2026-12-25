@@ -9,7 +9,8 @@
 		"debug": "DEBUG=Eleventy* npx @11ty/eleventy",
 		"validate": "bash scripts/validate-build.sh",
 		"validate:only": "bash scripts/validate-build.sh --skip-build",
-		"check-excluded-links": "node scripts/check-excluded-links.js"
+		"check-excluded-links": "node scripts/check-excluded-links.js",
+		"check-projects": "node scripts/check-projects.js"
 	},
 	"devDependencies": {
 		"@11ty/eleventy": "^3.1.2",
@@ -20,6 +21,7 @@
 		"luxon": "^3.7.2",
 		"markdown-it": "^14.1.1",
 		"markdown-it-anchor": "^9.2.0",
+		"playwright-core": "^1.66.1",
 		"shx": "^0.4.0"
 	},
 	"packageManager": "pnpm@10.4.1"

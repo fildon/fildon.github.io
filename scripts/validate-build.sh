@@ -36,6 +36,7 @@ critical_files=(
   "_site/static/robots.txt"
   "_site/blog/index.html"
   "_site/projects/index.html"
+  "_site/favicon.ico"
 )
 
 echo "Checking critical files..."

@@ -1,0 +1,65 @@
+name: Project Check
+
+on:
+  # Run monthly to catch projects that have stopped working
+  schedule:
+    - cron: "0 6 1 * *" # First day of each month at 06:00 UTC
+  # Also run on workflow_dispatch so you can trigger manually
+  workflow_dispatch:
+  # Run on PRs that change the check itself
+  pull_request:
+    paths:
+      - "scripts/check-projects.js"
+      - ".github/workflows/project-check.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  project-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      LABEL: broken-projects
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version: "24.x"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check projects
+        run: pnpm run check-projects
+
+      - name: Close issue if everything works
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          for issue in $(gh issue list --label "$LABEL" --json number --jq '.[].number'); do
+            gh issue close "$issue" --comment "✅ Everything works again. See the [latest check]($RUN_URL)."
+          done
+
+      - name: Create or update issue on failure
+        if: failure() && github.event_name != 'pull_request'
+        run: |
+          [ -f project-problems.md ] || echo "The check itself failed to run." > project-problems.md
+          printf '\nFound by [this check](%s).\n' "$RUN_URL" >> project-problems.md
+          gh label create "$LABEL" --color d73a4a --description "Found by the monthly project check" --force
+          issue=$(gh issue list --label "$LABEL" --json number --jq '.[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file project-problems.md
+          else
+            gh issue create --title "🔧 Broken projects detected" --label "$LABEL" --body-file project-problems.md
+          fi
