@@ -67,17 +67,18 @@ const list = [
 		alt: "a black star-shaped fractal with gold edges, glowing blue",
 	},
 	{
-		name: "Train Ride",
-		slug: "train-ride",
-		image: "train-ride.jpg",
-		year: 2021,
+		name: "Bismuth",
+		slug: "bismuth",
+		year: 2026,
 		group: VISUAL,
 		featured: true,
-		description: "A vaporwave sunset trip through an infinite metropolis.",
-		intro: `A tribute to the vaporwave aesthetic. Take a sunset trip through the
-			infinite metropolis. Rendered with
-			<a href="https://threejs.org/">three.js</a>`,
-		alt: "a stylized 3D scene of a train moving through a city at sunset",
+		description: "Bismuth crystals growing in square, rainbow-coloured steps.",
+		intro: `Bismuth crystals, grown from scattered seeds until they fill the screen.
+			New layers tend to start at the corners and run along the sides, which
+			leaves the square, stepped hollows. The colours come from the thickness of
+			the oxide on each step, as they do on real bismuth. Click to grow a new
+			set.`,
+		alt: "overlapping square spirals in gold, magenta and blue",
 	},
 	{
 		name: "Boids",
@@ -198,6 +199,15 @@ const list = [
 		group: VISUAL,
 		description: "The classic bouncing DVD logo.",
 		alt: "a teal DVD logo on a black background",
+	},
+	{
+		name: "Train Ride",
+		slug: "train-ride",
+		image: "train-ride.jpg",
+		year: 2021,
+		group: VISUAL,
+		description: "A vaporwave sunset trip through an infinite metropolis.",
+		alt: "a stylized 3D scene of a train moving through a city at sunset",
 	},
 	{
 		name: "Anima Tile",
