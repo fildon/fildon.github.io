@@ -48,8 +48,8 @@ const list = [
 		group: TOOLS,
 		featured: true,
 		description: "Sign in with Steam to analyse your games library.",
-		intro: `Sign in with your Steam account to analyse your library, including
-			your playtime and achievements. Built with
+		intro: `Sign in with your Steam account to see where your hours went, find
+			games you never played, and compare your playtime with friends. Built with
 			<a href="https://nextjs.org/">Next.js</a> and the Steam Web API.`,
 		alt: "a list of games sorted by hours played",
 	},
