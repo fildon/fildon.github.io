@@ -30,10 +30,18 @@ const extraChecks = {
 		const response = await fetch(url, {
 			headers: { "User-Agent": "Mozilla/5.0" },
 		});
-		if (!response.ok) return `YouTube answered ${response.status} for ${url}`;
-		const isLive = (await response.text()).includes('"isLive":true');
-		if (!isLive)
+		const html = await response.text();
+		// YouTube sometimes turns GitHub's servers away. That says nothing about
+		// the stream, so don't report it as a problem.
+		if (!response.ok || !html.includes('"playabilityStatus"')) {
+			console.log(
+				`::warning::Couldn't check the music: YouTube answered ${response.status}`,
+			);
+			return;
+		}
+		if (!html.includes('"isLive":true')) {
 			return `The music has stopped. This stream is no longer live: ${url}`;
+		}
 	},
 };
 
