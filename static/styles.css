@@ -355,3 +355,42 @@ address>a:hover {
 	text-align: center;
 	width: 100vw;
 }
+
+/* Projects page */
+.project-group {
+	max-width: none;
+	width: min(95vw, calc(var(--measure) * 2.5));
+}
+
+.project-group>h2 {
+	max-width: none;
+	text-align: center;
+}
+
+.project-grid {
+	display: grid;
+	gap: var(--s1);
+	grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+	max-width: none;
+}
+
+.project-grid>article {
+	padding: 0 0 var(--s0);
+}
+
+.project-grid>article>*+* {
+	margin-block-start: var(--s-1);
+}
+
+.project-grid h3 {
+	margin: 0 0 var(--s-2);
+}
+
+.project-grid p {
+	margin-bottom: 0;
+	text-align: left;
+}
+
+.project-grid small {
+	white-space: nowrap;
+}
