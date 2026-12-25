@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+permalink: /projects/
+title: Projects
+description: All of Rupert's side projects, from games and generative art to simulations and learning tools.
+---
+
+{% for group in projects.groups %}
+<section class="project-group">
+	<h2>{{ group.name }}</h2>
+	<div class="project-grid">
+		{% for project in group.projects %}
+		{% include "project.njk" %}
+		{% endfor %}
+	</div>
+</section>
+{% endfor %}

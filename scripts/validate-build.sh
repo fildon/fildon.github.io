@@ -35,6 +35,7 @@ critical_files=(
   "_site/feed.xml"
   "_site/static/robots.txt"
   "_site/blog/index.html"
+  "_site/projects/index.html"
 )
 
 echo "Checking critical files..."

@@ -71,6 +71,12 @@ The repository includes automated link checking via GitHub Actions:
 
 Configuration is in `lychee.toml`. If broken links are found, an issue will be automatically created with the `broken-links` label.
 
+## Adding a project
+
+Add an entry to `src/_data/projects.js` and a 16:9 screenshot to `static/projects/`. It then appears on [/projects/](https://rupertmckay.com/projects/). Give it `featured: true` and an `intro` to show it on the homepage too.
+
+Never publish a GitHub Pages repo named `projects` or `blog`, since it would compete with this site for that address.
+
 ## Publishing a new blog post
 
 A new blog post should be authored within the `/src/blog` directory. It should have its own subdirectory. The name of the subdirectory will become the URL route, e.g. `/src/blog/42-foo/index.md` will become `rupertmckay.com/blog/42-foo`. I maintain a convention of prefixing the directories with a number in order to keep the directories chronologically ordered in the source code. The markdown file must be named `index.md` or else its name will be appended to the route URL, e.g. `/src/blog/42-foo/foo.md` will become `rupertmckay.com/blog/42-foo/foo`, which we don't want.

@@ -1,0 +1,22 @@
+{# One project. Set `project` before including, and `detailed` for the longer text. #}
+<article>
+	<header>
+		<h3>
+			<a id="{{ project.slug }}" href="{{ project.url }}">{{ project.name }}</a>
+			<a class="hash-link" href="#{{ project.slug }}" aria-label="Link to {{ project.name }}">#</a>
+		</h3>
+	</header>
+	<a href="{{ project.url }}">
+		<img src="{{ project.image }}" loading="lazy" alt="An image preview of the {{ project.name }} project, showing {{ project.alt }}.">
+	</a>
+	{% if detailed %}
+	<p>
+		{{ project.intro | safe }}
+	</p>
+	{% else %}
+	<p>
+		{{ project.description }}
+		<small>{{ project.year }}</small>
+	</p>
+	{% endif %}
+</article>
