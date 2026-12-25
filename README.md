@@ -71,6 +71,14 @@ The repository includes automated link checking via GitHub Actions:
 
 Configuration is in `lychee.toml`. If broken links are found, an issue will be automatically created with the `broken-links` label.
 
+### Project Checking
+
+Once a month, `scripts/check-projects.js` opens every project in a real browser. It reports console errors, crashes and files that fail to load, and checks that the music stream on Train Ride is still live.
+
+If anything is broken, an issue is created with the `broken-projects` label. It closes itself once everything works again.
+
+Run it locally with `pnpm run check-projects`. It needs Chrome.
+
 ## Adding a project
 
 Add an entry to `src/_data/projects.js` and a 16:9 screenshot to `static/projects/`. It then appears on [/projects/](https://rupertmckay.com/projects/). Give it `featured: true` and an `intro` to show it on the homepage too.
