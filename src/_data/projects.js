@@ -51,7 +51,7 @@ const list = [
 		intro: `Sign in with your Steam account to analyse your library, including
 			your playtime and achievements. Built with
 			<a href="https://nextjs.org/">Next.js</a> and the Steam Web API.`,
-		alt: "a sign-in page with a Sign in with Steam button",
+		alt: "a list of games sorted by hours played",
 	},
 	{
 		name: "Rust Render",
@@ -141,7 +141,7 @@ const list = [
 		year: 2026,
 		group: VISUAL,
 		description: "A webcam effect that simulates peripheral vision.",
-		alt: "a video image broken into rough cells away from its centre",
+		alt: "someone waving at a webcam, with the picture broken into rougher cells away from the centre",
 	},
 	{
 		name: "Random Grid",
