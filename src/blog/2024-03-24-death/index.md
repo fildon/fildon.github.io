@@ -5,7 +5,7 @@ date: 2024-03-24
 layout: layouts/post.njk
 ---
 
-My mum was born 22nd November 1946. In 2005 she died of cancer.
+My mum was born 22nd October 1946. In 2005 she died of cancer.
 
 As of January 2023, she died more than half my life ago.
 
