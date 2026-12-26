@@ -254,6 +254,14 @@ const list = [
 	},
 
 	{
+		name: "Winter Oaks",
+		slug: "winter-oaks",
+		year: 2026,
+		group: SIMULATIONS,
+		description: "A copse of bare oaks at dusk, swaying in the wind.",
+		alt: "bare oak trees in black against a blue evening sky",
+	},
+	{
 		name: "Cities",
 		slug: "cities",
 		year: 2023,
